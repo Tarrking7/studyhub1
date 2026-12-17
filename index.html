@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyHub 3.0</title>
+<style>
+:root {
+  --bg:#10111d;
+  --panel:#1b1d2d;
+  --panel2:#252840;
+  --text:#f5f3ff;
+  --muted:#aaa9c2;
+  --purple:#9875ff;
+  --blue:#65b8ff;
+  --green:#6ee7b7;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:radial-gradient(circle at top right,#292044 0,transparent 35%),var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+header {
+  padding:20px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #303047;
+  position:sticky;
+  top:0;
+  background:#10111dee;
+  backdrop-filter:blur(15px);
+  z-index:5;
+}
+.logo {font-size:25px;font-weight:900}
+.logo span {color:var(--purple)}
+button,select,input {
+  font:inherit;
+}
+button {
+  cursor:pointer;
+  border:0;
+  border-radius:12px;
+  padding:12px 17px;
+  color:white;
+  background:linear-gradient(120deg,#7955e9,#4b8fea);
+  font-weight:bold;
+  transition:.2s;
+}
+button:hover {transform:translateY(-2px);filter:brightness(1.15)}
+.secondary {background:var(--panel2)}
+main {max-width:1150px;margin:auto;padding:30px 20px}
+.card {
+  background:linear-gradient(145deg,#202238,#191b2a);
+  border:1px solid #34354d;
+  border-radius:20px;
+  padding:22px;
+  box-shadow:0 12px 30px #0002;
+}
+.hero {
+  padding:35px;
+  background:linear-gradient(120deg,#33245c,#1b3150);
+  border:1px solid #514276;
+  border-radius:24px;
+  margin-bottom:22px;
+}
+.hero h1 {font-size:clamp(30px,5vw,48px);margin:8px 0}
+.muted {color:var(--muted)}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:16px;
+}
+.stat {font-size:27px;font-weight:900;margin-top:8px}
+.progress {
+  height:10px;background:#34354c;border-radius:20px;overflow:hidden;
+}
+.progress div {
+  height:100%;background:linear-gradient(90deg,var(--purple),var(--blue));
+}
+.subject {
+  cursor:pointer;
+  transition:.2s;
+  min-height:140px;
+}
+.subject:hover {transform:translateY(-5px);border-color:var(--purple)}
+.subject .emoji {font-size:35px}
+.topic {
+  padding:15px;
+  background:var(--panel2);
+  border-radius:12px;
+  margin:10px 0;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+}
+select,input {
+  background:#292b40;
+  color:white;
+  border:1px solid #474962;
+  border-radius:10px;
+  padding:12px;
+  width:100%;
+}
+label {display:block;margin:14px 0 6px}
+.hidden {display:none!important}
+.question {
+  font-size:21px;
+  line-height:1.5;
+  margin:20px 0;
+}
+.answer {
+  display:block;
+  width:100%;
+  text-align:left;
+  margin:10px 0;
+  background:#292b40;
+  border:1px solid #454761;
+}
+.answer.correct {background:#176b50}
+.answer.wrong {background:#873b50}
+#feedback {margin:15px 0;font-weight:bold}
+footer {
+  text-align:center;
+  color:var(--muted);
+  padding:35px 15px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🌙 Study<span>Hub</span></div>
+  <button class="secondary" onclick="showHome()">🏠 Home</button>
+</header>
+
+<main>
+  <section id="setup" class="card hidden">
+    <h1>Welcome to StudyHub! 🚀</h1>
+    <p class="muted">Let's personalise your learning adventure.</p>
+    <label>Your display name (optional)</label>
+    <input id="studentName" placeholder="What should we call you?">
+    <label>Your year group</label>
+    <select id="year">
+      <option>Year 6</option><option>Year 7</option>
+      <option>Year 8</option><option>Year 9</option>
+      <option>Year 10</option><option>Year 11</option>
+    </select>
+    <label>Exam board</label>
+    <select id="board">
+      <option>AQA</option><option>OCR</option>
+      <option>Both</option><option>Not sure yet</option>
+    </select>
+    <button style="margin-top:20px" onclick="saveSetup()">Start my journey ✨</button>
+  </section>
+
+  <section id="dashboard">
+    <div class="hero">
+      <p>✨ YOUR LEARNING ADVENTURE</p>
+      <h1 id="welcome">Welcome back!</h1>
+      <p>Small steps today. Amazing achievements tomorrow.</p>
+      <div id="quote" class="muted"></div>
+    </div>
+
+    <div class="grid" style="margin-bottom:22px">
+      <div class="card">
+        <div>🔥 Daily streak</div>
+        <div class="stat" id="streak">0 days</div>
+      </div>
+      <div class="card">
+        <div>⭐ Total XP</div>
+        <div class="stat" id="xp">0 XP</div>
+      </div>
+      <div class="card">
+        <div>🏆 Your level</div>
+        <div class="stat" id="level">Level 1</div>
+      </div>
+      <div class="card">
+        <div>📚 Quizzes completed</div>
+        <div class="stat" id="completed">0</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h2>🎯 Today's mission</h2>
+      <p>Complete a quiz to earn XP and improve your knowledge!</p>
+      <div class="progress"><div id="missionBar" style="width:0%"></div></div>
+      <p class="muted" id="missionText">0 / 1 quizzes completed today</p>
+    </div>
+
+    <h2>📚 Explore your subjects</h2>
+    <p class="muted" id="profileInfo"></p>
+    <div id="subjects" class="grid"></div>
+
+    <div class="card" style="margin-top:22px">
+      <h2>🏅 Achievements</h2>
+      <div id="achievements" class="grid"></div>
+    </div>
+  </section>
+
+  <section id="subjectPage" class="hidden">
+    <button class="secondary" onclick="showHome()">← Back</button>
+    <h1 id="subjectTitle"></h1>
+    <p class="muted">Choose a topic and start learning.</p>
+    <div id="topics"></div>
+  </section>
+
+  <section id="quizPage" class="card hidden">
+    <button class="secondary" onclick="showHome()">← Home</button>
+    <h2 id="quizTitle">Quiz time!</h2>
+    <div id="quizContent"></div>
+    <div id="feedback"></div>
+    <button id="nextButton" class="hidden" onclick="nextQuestion()">Next question →</button>
+  </section>
+</main>
+
+<footer>
+  StudyHub 3.0 · Learn something new every day 💜
+  <br><small>Practice questions are original examples, not official exam papers.</small>
+</footer>
+
+<script>
+const subjects = {
+  "Maths": {
+    icon:"🔢",
+    topics:["Number","Fractions, decimals and percentages","Ratio and proportion","Algebra","Sequences","Graphs","Geometry","Area and volume","Probability","Statistics"]
+  },
+  "English Language": {
+    icon:"📖",
+    topics:["Reading comprehension","Inference","Language analysis","Structure","Comparing texts","Creative writing","Persuasive writing","SPaG"]
+  },
+  "English Literature": {
+    icon:"✍️",
+    topics:["Characters","Themes","Plot","Language techniques","Poetry","Context","Essay writing"]
+  },
+  "Biology": {
+    icon:"🧬",
+    topics:["Cell structure","Microscopy and magnification","Cell division","Organisation","Digestion","Enzymes","Infection and response","Photosynthesis","Respiration","Inheritance","Ecology"]
+  },
+  "Chemistry": {
+    icon:"⚗️",
+    topics:["Atomic structure","Periodic table","Bonding","Chemical formulae","Chemical equations","Quantitative chemistry","Chemical changes","Rates of reaction","Energy changes","Organic chemistry"]
+  },
+  "Physics": {
+    icon:"⚡",
+    topics:["Energy","Electricity","Particle model","Atomic structure","Forces","Waves","Magnetism","Pressure","Space physics"]
+  },
+  "Geography": {
+    icon:"🌍",
+    topics:["Natural hazards","Climate change","Ecosystems","Rivers","Coasts","Urban issues","Development","Resource management"]
+  },
+  "History": {
+    icon:"🏛️",
+    topics:["Medicine through time","Elizabethan England","World War One","World War Two","The Cold War","Power and monarchy","Historical interpretations"]
+  },
+  "French": {
+    icon:"🇫🇷",
+    topics:["Vocabulary","Present tense","Past tense","Future tense","Opinions","Speaking","Writing","Translation"]
+  },
+  "Spanish": {
+    icon:"🇪🇸",
+    topics:["Vocabulary","Present tense","Past tense","Future tense","Opinions","Speaking","Writing"]
+  },
+  "Computer Science": {
+    icon:"💻",
+    topics:["Algorithms","Programming","Data representation","Networks","Cyber security","Hardware","Software","Databases"]
+  },
+  "Business": {
+    icon:"📈",
+    topics:["Enterprise","Marketing","Finance","Operations","Human resources","Business growth"]
+  },
+  "Design & Technology": {
+    icon:"🛠️",
+    topics:["Materials","Manufacturing","Design process","Sustainability","Systems"]
+  },
+  "Photography": {
+    icon:"📷",
+    topics:["Composition","Lighting","Camera techniques","Photographers","Editing","Visual analysis"]
+  },
+  "Religious Studies": {
+    icon:"🕊️",
+    topics:["Beliefs","Practices","Ethics","Philosophy","Religion and society"]
+  },
+  "Physical Education": {
+    icon:"⚽",
+    topics:["Anatomy","Fitness","Training","Movement analysis","Sports psychology"]
+  },
+  "Music": {
+    icon:"🎵",
+    topics:["Elements of music","Instruments","Composition","Performance","Listening"]
+  },
+  "Art": {
+    icon:"🎨",
+    topics:["Drawing","Painting","Artists","Colour theory","Composition","Analysis"]
+  }
+};
+
+const questions = {
+  "Maths": [
+    {q:"What is 25% of 80?",a:["10","20","25","40"],correct:1,explain:"25% is one quarter. 80 ÷ 4 = 20."},
+    {q:"Solve: 3x + 5 = 20",a:["3","5","10","15"],correct:1,explain:"Subtract 5, then divide by 3. x = 5."},
+    {q:"What is the area of a rectangle measuring 8 cm by 4 cm?",a:["12 cm²","24 cm²","32 cm²","36 cm²"],correct:2,explain:"Area = length × width = 8 × 4 = 32 cm²."}
+  ],
+  "Biology": [
+    {q:"Which organelle releases energy through aerobic respiration?",a:["Nucleus","Mitochondrion","Ribosome","Vacuole"],correct:1,explain:"Mitochondria are the site of aerobic respiration."},
+    {q:"What controls what enters and leaves a cell?",a:["Cell membrane","Cell wall","Nucleus","Cytoplasm"],correct:0,explain:"The cell membrane controls movement into and out of the cell."},
+    {q:"What is the function of ribosomes?",a:["Photosynthesis","Protein synthesis","Respiration","Storage"],correct:1,explain:"Ribosomes are where proteins are made."}
+  ],
+  "Chemistry": [
+    {q:"What is the chemical symbol for oxygen?",a:["Ox","O","Oy","Og"],correct:1,explain:"The chemical symbol for oxygen is O."},
+    {q:"What is the centre of an atom called?",a:["Shell","Electron","Nucleus","Ion"],correct:2,explain:"The nucleus contains protons and neutrons."}
+  ],
+  "Physics": [
+    {q:"What is the unit of force?",a:["Joule","Watt","Newton","Volt"],correct:2,explain:"Force is measured in newtons (N)."},
+    {q:"Which type of energy does a moving object have?",a:["Kinetic","Chemical","Nuclear","Elastic"],correct:0,explain:"Moving objects have kinetic energy."}
+  ],
+  "Computer Science": [
+    {q:"What does CPU stand for?",a:["Central Processing Unit","Computer Power Utility","Core Program Unit","Central Program User"],correct:0,explain:"CPU means Central Processing Unit."}
+  ],
+  "French": [
+    {q:"What does 'bonjour' mean?",a:["Goodbye","Hello","Please","Thank you"],correct:1,explain:"Bonjour means hello or good day."}
+  ]
+};
+
+let profile = JSON.parse(localStorage.getItem("studyhubProfile") || "null");
+let data = JSON.parse(localStorage.getItem("studyhubData") || "{}");
+let currentQuestions = [];
+let questionIndex = 0;
+let score = 0;
+let currentSubject = "";
+
+function saveData() {
+  localStorage.setItem("studyhubData",JSON.stringify(data));
+}
+function saveProfile() {
+  localStorage.setItem("studyhubProfile",JSON.stringify(profile));
+}
+function show(id) {
+  ["setup","dashboard","subjectPage","quizPage"].forEach(x =>
+    document.getElementById(x).classList.toggle("hidden",x!==id)
+  );
+}
+function saveSetup() {
+  profile = {
+    name:document.getElementById("studentName").value.trim(),
+    year:document.getElementById("year").value,
+    board:document.getElementById("board").value
+  };
+  saveProfile();
+  showHome();
+}
+function updateStreak() {
+  const today = new Date().toDateString();
+  const yesterday = new Date(Date.now()-86400000).toDateString();
+  if(data.lastVisit !== today) {
+    data.streak = data.lastVisit === yesterday ? (data.streak||0)+1 : 1;
+    data.lastVisit = today;
+    saveData();
+  }
+}
+function quoteOfDay() {
+  const quotes = [
+    "Believe you can and you're halfway there.",
+    "Every expert was once a beginner.",
+    "Your future is created by what you do today.",
+    "Small progress is still progress.",
+    "Dream big. Work hard. Stay curious.",
+    "Mistakes are proof that you are learning."
+  ];
+  const day = Math.floor(Date.now()/86400000);
+  return "💡 " + quotes[day%quotes.length];
+}
+function showHome() {
+  if(!profile) {show("setup");return;}
+  updateStreak();
+  show("dashboard");
+  document.getElementById("welcome").textContent =
+    "Welcome back"+(profile.name ? ", "+profile.name : "")+"! 🚀";
+  document.getElementById("quote").textContent = quoteOfDay();
+  document.getElementById("streak").textContent = (data.streak||0)+" days";
+  document.getElementById("xp").textContent = (data.xp||0)+" XP";
+  document.getElementById("level").textContent = "Level "+(Math.floor((data.xp||0)/100)+1);
+  document.getElementById("completed").textContent = data.completed||0;
+  document.getElementById("profileInfo").textContent =
+    profile.year+" · "+profile.board+" · Choose a subject below";
+  const today = new Date().toDateString();
+  const done = data.missionDate===today ? 1 : 0;
+  document.getElementById("missionBar").style.width = (done*100)+"%";
+  document.getElementById("missionText").textContent = done ? "Mission completed! 🎉" : "0 / 1 quizzes completed today";
+  renderSubjects();
+  renderAchievements();
+}
+function renderSubjects() {
+  const container = document.getElementById("subjects");
+  container.innerHTML="";
+  Object.entries(subjects).forEach(([name,s]) => {
+    const div=document.createElement("div");
+    div.className="card subject";
+    div.innerHTML=`<div class="emoji">${s.icon}</div><h3>${name}</h3><p class="muted">${s.topics.length} topics to explore</p>`;
+    div.onclick=()=>openSubject(name);
+    container.appendChild(div);
+  });
+}
+function openSubject(name) {
+  currentSubject=name;
+  document.getElementById("subjectTitle").textContent=subjects[name].icon+" "+name;
+  const container=document.getElementById("topics");
+  container.innerHTML="";
+  subjects[name].topics.forEach(topic=>{
+    const div=document.createElement("div");
+    div.className="topic";
+    const title=document.createElement("strong");
+    title.textContent=topic;
+    const btn=document.createElement("button");
+    btn.textContent="Practice →";
+    btn.onclick=()=>startQuiz(name,topic);
+    div.append(title,btn);
+    container.appendChild(div);
+  });
+  show("subjectPage");
+}
+function startQuiz(name,topic) {
+  currentSubject=name;
+  currentQuestions=questions[name] || [{
+    q:"Which statement best describes "+topic+"?",
+    a:["It is a topic to explore and understand","It is always irrelevant","It cannot be studied","None of these"],
+    correct:0,
+    explain:"This is a starter example. More topic-specific questions can be added to this topic."
+  }];
+  questionIndex=0;
+  score=0;
+  document.getElementById("quizTitle").textContent=name+" · "+topic;
+  show("quizPage");
+  renderQuestion();
+}
+function renderQuestion() {
+  const q=currentQuestions[questionIndex];
+  const container=document.getElementById("quizContent");
+  document.getElementById("feedback").textContent="";
+  document.getElementById("nextButton").classList.add("hidden");
+  container.innerHTML=`<p class="muted">Question ${questionIndex+1} of ${currentQuestions.length}</p><div class="progress"><div style="width:${(questionIndex/currentQuestions.length)*100}%"></div></div><div class="question">${q.q}</div>`;
+  q.a.forEach((answer,i)=>{
+    const btn=document.createElement("button");
+    btn.className="answer";
+    btn.textContent=answer;
+    btn.onclick=()=>checkAnswer(i,btn);
+    container.appendChild(btn);
+  });
+}
+function checkAnswer(choice,button) {
+  const q=currentQuestions[questionIndex];
+  document.querySelectorAll(".answer").forEach(b=>b.disabled=true);
+  const buttons=[...document.querySelectorAll(".answer")];
+  buttons[q.correct].classList.add("correct");
+  if(choice===q.correct) {
+    score++;
+    document.getElementById("feedback").textContent="✅ Correct! "+q.explain;
+  } else {
+    button.classList.add("wrong");
+    document.getElementById("feedback").textContent="Not quite! "+q.explain;
+  }
+  document.getElementById("nextButton").classList.remove("hidden");
+  document.getElementById("nextButton").textContent =
+    questionIndex===currentQuestions.length-1 ? "Finish quiz 🏆" : "Next question →";
+}
+function nextQuestion() {
+  questionIndex++;
+  if(questionIndex<currentQuestions.length) {
+    renderQuestion();
+  } else {
+    const earned=score*20;
+    data.xp=(data.xp||0)+earned;
+    data.completed=(data.completed||0)+1;
+    data.missionDate=new Date().toDateString();
+    data.bestScore=Math.max(data.bestScore||0,score);
+    saveData();
+    document.getElementById("quizContent").innerHTML=
+      `<h2>🎉 Quiz complete!</h2><p>You scored ${score} out of ${currentQuestions.length}.</p><h2>⭐ +${earned} XP</h2><p>Keep going and build your knowledge!</p>`;
+    document.getElementById("feedback").textContent="";
+    document.getElementById("nextButton").classList.add("hidden");
+  }
+}
+function renderAchievements() {
+  const items=[
+    ["🌱","First steps",(data.completed||0)>=1],
+    ["🔥","Streak starter",(data.streak||0)>=3],
+    ["⭐","XP collector",(data.xp||0)>=100],
+    ["🏆","Quiz champion",(data.completed||0)>=10]
+  ];
+  const box=document.getElementById("achievements");
+  box.innerHTML="";
+  items.forEach(([emoji,name,earned])=>{
+    const div=document.createElement("div");
+    div.className="card";
+    div.innerHTML=`<h2>${emoji}</h2><strong>${name}</strong><p class="muted">${earned?"Unlocked!":"Keep learning to unlock"}</p>`;
+    box.appendChild(div);
+  });
+}
+if(profile) showHome();
+else show("setup");
+</script>
+</body>
+</html>
