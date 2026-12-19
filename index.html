@@ -374,6 +374,67 @@ document.getElementById("restart").addEventListener("click", () => {
 
 showSubjects();
 </script>
+<!-- STUDYHUB AI TUTOR -->
+<div id="aiTutor" style="position:fixed;bottom:20px;right:20px;z-index:9999;font-family:Arial;">
+  <button onclick="toggleTutor()" style="background:#7957ff;color:white;border:0;padding:15px 20px;border-radius:15px;font-weight:bold;cursor:pointer;">
+    🤖 StudyHub AI
+  </button>
 
+  <div id="tutorPanel" style="display:none;width:320px;background:#171729;color:white;border:1px solid #7957ff;border-radius:15px;padding:15px;margin-top:10px;box-shadow:0 5px 25px #0008;">
+    <h3>🤖 StudyHub AI Tutor</h3>
+    <p>I'll help you learn step by step, not just give answers!</p>
+
+    <select id="tutorSubject" style="width:100%;padding:10px;border-radius:8px;">
+      <option>Maths</option>
+      <option>Biology</option>
+      <option>Chemistry</option>
+      <option>Physics</option>
+      <option>English</option>
+      <option>Geography</option>
+      <option>History</option>
+      <option>French</option>
+      <option>Computer Science</option>
+      <option>Photography</option>
+    </select>
+
+    <div id="tutorMessages" style="height:220px;overflow-y:auto;background:#24243b;padding:10px;margin:10px 0;border-radius:8px;">
+      <p><b>Tutor:</b> Hello! What are you learning today?</p>
+    </div>
+
+    <input id="tutorInput" placeholder="Ask me a question..." style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:0;">
+
+    <button onclick="sendTutorMessage()" style="width:100%;margin-top:8px;padding:11px;background:#7957ff;color:white;border:0;border-radius:8px;cursor:pointer;">
+      Send
+    </button>
+  </div>
+</div>
+
+<script>
+function toggleTutor() {
+  const panel = document.getElementById("tutorPanel");
+  panel.style.display = panel.style.display === "none" ? "block" : "none";
+}
+
+function sendTutorMessage() {
+  const input = document.getElementById("tutorInput");
+  const messages = document.getElementById("tutorMessages");
+  const subject = document.getElementById("tutorSubject").value;
+  const question = input.value.trim();
+
+  if (!question) return;
+
+  messages.innerHTML += `<p><b>You:</b> ${escapeTutorText(question)}</p>`;
+  input.value = "";
+
+  messages.innerHTML += `<p><b>Tutor:</b> Let's learn ${subject} step by step! First, tell me what you already know about this question. I'll give you a hint to help you work it out.</p>`;
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function escapeTutorText(text) {
+  const element = document.createElement("span");
+  element.textContent = text;
+  return element.innerHTML;
+}
+</script>
 </body>
 </html>
