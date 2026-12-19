@@ -520,6 +520,11 @@ $("retryBtn").onclick = startQuiz;
 
 buildSubjects();
 buildTopics();
+
+document.getElementById("subjects").addEventListener("click", function(event) {
+  const button = event.target.closest(".subject");
+  if (!button) return;
+});
 </script>
 </body>
 </html>
