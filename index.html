@@ -3,384 +3,377 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StudyHub 2.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyHub - Learn Smarter</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101323;color:#f5f5ff;font-family:Arial,sans-serif}
-header{padding:20px 7%;background:#191d32;border-bottom:1px solid #343953}
-.logo{font-size:27px;font-weight:900;color:#b49aff}
-main{max-width:950px;margin:auto;padding:25px 18px}
-.hero{text-align:center;padding:30px 5px}
-.hero h1{font-size:clamp(32px,6vw,48px);margin:5px}
-.hero h1 span{color:#b49aff}
-.hero p,.muted{color:#aeb5ce;line-height:1.6}
-.card{background:#1b2035;border:1px solid #353b56;border-radius:18px;padding:22px;margin:18px 0}
-h2{margin-top:0}
-label{display:block;color:#c0c6db;margin:16px 0 8px}
-select{width:100%;padding:14px;background:#292f49;color:white;border:1px solid #454c68;border-radius:10px;font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;margin:18px 0}
-.subject{background:#292f49;color:white;border:2px solid transparent;border-radius:13px;padding:17px 8px;min-height:85px;font-size:15px;font-weight:bold;cursor:pointer;touch-action:manipulation}
-.subject.selected{border-color:#b49aff;background:#40375d}
-.subject:focus-visible{outline:3px solid white}
-button{font-size:15px;cursor:pointer;touch-action:manipulation}
-.primary{background:#b49aff;color:#17142a;font-weight:bold;border:0;border-radius:11px;padding:15px;width:100%;margin-top:18px}
-.secondary{background:#343b58;color:white;border:0;border-radius:10px;padding:12px 17px}
-.hidden{display:none!important}
-.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.progress{height:9px;background:#343b58;border-radius:20px;margin:20px 0;overflow:hidden}
-.bar{height:100%;width:0;background:#b49aff}
-#question{font-size:23px;line-height:1.5;margin:25px 0}
-.answers{display:grid;gap:12px}
-.answer{background:#292f49;color:white;border:2px solid #424967;border-radius:12px;padding:16px;text-align:left}
-.answer.correct{background:#15503e;border-color:#55d6a1}
-.answer.wrong{background:#572d3a;border-color:#ff8192}
-.answer:disabled{cursor:default}
-.feedback{padding:15px;border-radius:12px;margin-top:18px;line-height:1.6}
-.good{background:#15503e}
-.bad{background:#572d3a}
-.result{text-align:center;padding:30px 10px}
-.big{font-size:55px;color:#b49aff;font-weight:bold}
-footer{text-align:center;color:#929bb7;padding:25px}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101322;
+  color: white;
+  text-align: center;
+}
+
+header {
+  padding: 25px;
+  background: #191e35;
+  border-bottom: 2px solid #7659e8;
+}
+
+header h1 {
+  color: #a995ff;
+  font-size: 38px;
+  margin: 5px;
+}
+
+header p { color: #c5c5d8; }
+
+main {
+  max-width: 950px;
+  margin: auto;
+  padding: 20px;
+}
+
+select, button {
+  font-size: 16px;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+}
+
+select {
+  background: #252b45;
+  color: white;
+  margin: 8px;
+}
+
+.subjects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 14px;
+  margin: 25px 0;
+}
+
+.subject {
+  background: #242b48;
+  color: white;
+  border: 2px solid #444d70;
+  padding: 20px 10px;
+  cursor: pointer;
+  font-weight: bold;
+  min-height: 75px;
+}
+
+.subject:hover {
+  background: #5141a0;
+  border-color: #a995ff;
+}
+
+#quiz {
+  display: none;
+  background: #1c223b;
+  padding: 25px;
+  border-radius: 18px;
+  margin-top: 20px;
+}
+
+.answer {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  background: #303957;
+  color: white;
+  cursor: pointer;
+  text-align: left;
+}
+
+.answer:hover { background: #5141a0; }
+
+#feedback {
+  min-height: 30px;
+  font-weight: bold;
+  margin: 15px;
+}
+
+.primary {
+  background: #8065ed;
+  color: white;
+  cursor: pointer;
+  margin: 8px;
+}
+
+.primary:hover { background: #a18dff; }
+
+#progress { color: #b7a8ff; }
+
+footer {
+  color: #9298b3;
+  padding: 30px;
+}
 </style>
 </head>
+
 <body>
-<header><div class="logo">✦ StudyHub</div></header>
+
+<header>
+  <h1>📚 StudyHub</h1>
+  <p>Learn smarter. Play harder. Achieve more!</p>
+</header>
 
 <main>
-<section id="home">
-<div class="hero">
-<h1>Make learning <span>exciting.</span></h1>
-<p>Choose your subject. Challenge yourself. Level up your knowledge!</p>
-</div>
+  <h2>Welcome to StudyHub!</h2>
+  <p>Choose your school year and a subject to start learning.</p>
 
-<div class="card">
-<h2>🚀 Your revision setup</h2>
-<label for="year">Year group</label>
-<select id="year">
-<option>Year 6</option><option>Year 7</option><option>Year 8</option>
-<option>Year 9</option><option selected>Year 10</option><option>Year 11</option>
-</select>
+  <select id="year">
+    <option>Year 6</option>
+    <option>Year 7</option>
+    <option>Year 8</option>
+    <option>Year 9</option>
+    <option selected>Year 10</option>
+    <option>Year 11</option>
+  </select>
 
-<label for="board">Exam board</label>
-<select id="board">
-<option>AQA</option><option>OCR</option><option>Edexcel</option>
-<option>WJEC</option><option>Not sure</option>
-</select>
+  <select id="board">
+    <option>AQA</option>
+    <option>Edexcel</option>
+    <option>OCR</option>
+    <option>WJEC</option>
+  </select>
 
-<h2 style="margin-top:25px">📚 Select a subject</h2>
-<p class="muted">Tap one of the subjects below to select it.</p>
-<div id="subjects" class="grid"></div>
+  <h2>Choose Your Subject</h2>
+  <div class="subjects" id="subjects"></div>
 
-<label for="topic">Revision topic</label>
-<select id="topic"><option value="All">All topics</option></select>
-<button id="start" class="primary">Start my quiz →</button>
-</div>
-</section>
+  <section id="quiz">
+    <h2 id="subjectTitle"></h2>
+    <p id="progress"></p>
+    <h3 id="question"></h3>
+    <div id="answers"></div>
+    <p id="feedback"></p>
+    <button class="primary" id="next" style="display:none">Next question ➜</button>
+    <button class="primary" id="restart">Restart quiz</button>
+  </section>
 
-<section id="quiz" class="hidden">
-<div class="card">
-<div class="top"><strong id="subjectTitle"></strong><strong id="score">⭐ 0</strong></div>
-<div class="progress"><div id="bar" class="bar"></div></div>
-<p class="muted" id="number"></p>
-<h2 id="question"></h2>
-<div id="answers" class="answers"></div>
-<div id="feedback" class="feedback hidden"></div>
-<button id="next" class="primary hidden">Next question →</button>
-</div>
-<button id="back" class="secondary">← Back to subjects</button>
-</section>
-
-<section id="results" class="hidden">
-<div class="card result">
-<h1>Quiz completed! 🎉</h1>
-<div id="final" class="big">0/10</div>
-<h2 id="message"></h2>
-<p id="details" class="muted"></p>
-<button id="again" class="primary">Try again</button>
-<button id="choose" class="secondary">Choose another subject</button>
-</div>
-</section>
+  <h3 id="totalScore">⭐ Total XP: 0</h3>
 </main>
-<footer>StudyHub 2.0 · Learn something new every day ✦</footer>
+
+<footer>StudyHub © 2026 | Keep learning!</footer>
 
 <script>
-"use strict";
+const questionBanks = {
+  "Maths": [
+    {q:"What is 15% of 200?",a:["15","20","30","40"],c:2},
+    {q:"Solve 3x + 5 = 20.",a:["3","5","10","15"],c:1},
+    {q:"What is the area of a triangle with base 8cm and height 6cm?",a:["24cm²","48cm²","14cm²","28cm²"],c:0},
+    {q:"Expand 3(x + 4).",a:["3x + 4","3x + 12","x + 12","7x"],c:1},
+    {q:"What is the square root of 144?",a:["10","11","12","14"],c:2}
+  ],
 
-const data = {
-Maths:{
-icon:"➗",topics:["Number","Algebra","Ratio","Geometry","Probability","Statistics"],
-questions:[
-["Number","What is 15% of 200?",["15","20","30","45"],2,"0.15 × 200 = 30."],
-["Algebra","Solve 3x + 5 = 20.",["3","5","7","15"],1,"Subtract 5, then divide by 3. x = 5."],
-["Ratio","Simplify 12:18.",["2:3","3:2","4:5","6:9"],0,"Divide both parts by 6."],
-["Geometry","Angles in a triangle add up to?",["90°","180°","270°","360°"],1,"The total is 180°."],
-["Probability","What is the chance of rolling a 6 on a fair die?",["1/2","1/3","1/6","1/12"],2,"One of six equally likely outcomes is a 6."],
-["Statistics","Find the median: 3, 7, 8, 10, 12.",["7","8","9","10"],1,"The middle value is 8."],
-["Number","What is 7 squared?",["14","21","49","77"],2,"7 × 7 = 49."],
-["Algebra","Expand 4(x + 3).",["4x+3","4x+7","4x+12","x+12"],2,"Multiply both terms by 4."],
-["Geometry","Find the area of a rectangle 8 cm by 5 cm.",["13","26","40","80"],2,"8 × 5 = 40 cm²."],
-["Ratio","Share £30 in the ratio 2:3. Find the larger share.",["£10","£12","£18","£20"],2,"£30 ÷ 5 = £6 per part. Three parts = £18."]
-]},
-Biology:{
-icon:"🧬",topics:["Cell Biology","Organisation","Infection and Response","Bioenergetics","Ecology"],
-questions:[
-["Cell Biology","Which organelle is the main site of aerobic respiration?",["Nucleus","Mitochondrion","Ribosome","Vacuole"],1,"Mitochondria are the main site of aerobic respiration."],
-["Cell Biology","What controls what enters and leaves a cell?",["Cell wall","Cytoplasm","Cell membrane","Nucleus"],2,"The cell membrane controls movement into and out of cells."],
-["Cell Biology","Where is most of a cell's genetic material found?",["Nucleus","Ribosome","Cell wall","Vacuole"],0,"The nucleus contains genetic material."],
-["Cell Biology","Which structure is found in plant cells but not animal cells?",["Cell membrane","Cytoplasm","Cell wall","Mitochondria"],2,"Plant cells have a cellulose cell wall."],
-["Cell Biology","What do ribosomes do?",["Photosynthesis","Protein synthesis","Respiration","Digestion"],1,"Ribosomes are where proteins are made."],
-["Cell Biology","What is the magnification formula?",["Image size ÷ actual size","Actual size ÷ image size","Image size × actual size","Image size + actual size"],0,"Magnification = image size ÷ actual size."],
-["Organisation","Which blood cells carry oxygen?",["White blood cells","Platelets","Red blood cells","Stem cells"],2,"Red blood cells contain haemoglobin."],
-["Bioenergetics","Which gas is taken in during photosynthesis?",["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],1,"Plants use carbon dioxide and water to make glucose."],
-["Infection and Response","What do white blood cells help the body do?",["Carry oxygen","Fight pathogens","Digest food","Make glucose"],1,"White blood cells help defend the body."],
-["Ecology","What is a producer?",["An animal","A decomposer","An organism that makes its own food","A predator"],2,"Plants are producers because they make their own food."]
-]},
-Chemistry:{
-icon:"⚗️",topics:["Atomic Structure","Bonding","Chemical Changes","Quantitative Chemistry","Energy Changes"],
-questions:[
-["Atomic Structure","What charge does a proton have?",["Positive","Negative","Neutral","Variable"],0,"Protons have a positive charge."],
-["Atomic Structure","What is the atomic number?",["Number of neutrons","Number of protons","Number of shells","Mass of the atom"],1,"Atomic number equals the number of protons."],
-["Bonding","Which bonding involves sharing pairs of electrons?",["Ionic","Metallic","Covalent","Magnetic"],2,"Covalent bonding involves shared pairs of electrons."],
-["Bonding","What happens to electrons during ionic bonding?",["They are shared","They are transferred","They disappear","They become protons"],1,"Electrons are transferred between atoms."],
-["Chemical Changes","What is the pH of a neutral solution?",["0","3","7","14"],2,"A neutral solution has pH 7."],
-["Chemical Changes","Which gas is produced when acids react with metals?",["Oxygen","Carbon dioxide","Hydrogen","Nitrogen"],2,"Acid + metal produces a salt and hydrogen."],
-["Quantitative Chemistry","What is the relative formula mass of H₂O? (H=1, O=16)",["16","17","18","20"],2,"2 × 1 + 16 = 18."],
-["Energy Changes","What does an exothermic reaction do?",["Takes in energy","Transfers energy to surroundings","Stops energy transfer","Only occurs in sunlight"],1,"It transfers energy to the surroundings."]
-]},
-Physics:{
-icon:"⚡",topics:["Energy","Electricity","Particle Model","Forces","Waves","Atomic Structure"],
-questions:[
-["Energy","What is the unit of energy?",["Watt","Joule","Newton","Volt"],1,"Energy is measured in joules."],
-["Electricity","What is the unit of current?",["Volts","Ohms","Amps","Watts"],2,"Current is measured in amperes."],
-["Forces","What is the unit of force?",["Joule","Newton","Watt","Metre"],1,"Force is measured in newtons."],
-["Waves","Can sound travel through a vacuum?",["Yes","No","Only at night","Only at high frequency"],1,"Sound needs particles to transfer vibrations."],
-["Electricity","What is Ohm's law?",["V = IR","P = IV","F = ma","W = Fs"],0,"Voltage = current × resistance."],
-["Forces","What is acceleration?",["Change in velocity per unit time","Distance travelled","Mass times volume","Force divided by distance"],0,"Acceleration is change in velocity per unit time."],
-["Particle Model","Which state has particles in fixed positions?",["Gas","Liquid","Solid","Plasma"],2,"Solid particles vibrate around fixed positions."],
-["Waves","What is the unit of frequency?",["Metre","Hertz","Joule","Newton"],1,"Frequency is measured in hertz."]
-]},
-"English Language":{
-icon:"📖",topics:["Language Techniques","Structure","Reading","Writing"],
-questions:[
-["Language Techniques","What is a metaphor?",["A direct comparison","A repeated sound","An exaggeration only","A question"],0,"A metaphor describes one thing as another."],
-["Language Techniques","What is alliteration?",["Repeated vowel sounds","Repeated initial consonant sounds","A comparison using like","An opposing idea"],1,"Alliteration repeats initial consonant sounds."],
-["Language Techniques","What is a rhetorical question?",["A question asked for effect","A factual statement","A command","A quotation"],0,"It encourages the reader to think."],
-["Structure","What is foreshadowing?",["Looking back","Hinting at future events","Changing the narrator","Describing a setting"],1,"Foreshadowing hints at what may happen later."],
-["Reading","What does inference mean?",["Copying a sentence","Working out an implied meaning","Counting paragraphs","Finding a rhyme"],1,"Inference uses clues to work out meaning."],
-["Language Techniques","What is personification?",["Giving human qualities to non-human things","Using facts","Repeating a word","Asking a question"],0,"Personification gives human characteristics to something non-human."]
-]},
-"English Literature":{
-icon:"✍️",topics:["Characters","Themes","Context","Language and Structure"],
-questions:[
-["Themes","What is a theme?",["A central idea in a text","A chapter name","A punctuation mark","The author's address"],0,"A theme is an important idea explored in a text."],
-["Characters","What is characterisation?",["How a writer presents a character","The setting","The book's price","The ending only"],0,"It is how a writer creates and develops characters."],
-["Language and Structure","What is dramatic irony?",["The audience knows something a character does not","A joke","A narrator change","A rhyme"],0,"The audience knows more than a character."],
-["Context","Why is context important?",["It helps explain a text's time and circumstances","It replaces quotations","It means the plot","It removes the message"],0,"Context helps explain the writer's ideas and choices."]
-]},
-Geography:{
-icon:"🌍",topics:["Natural Hazards","Urban Issues","Physical Landscapes","Resources","Fieldwork"],
-questions:[
-["Natural Hazards","What is the point directly above an earthquake's focus?",["Epicentre","Crater","Fault line","Mantle"],0,"The epicentre is directly above the focus."],
-["Physical Landscapes","What is erosion?",["Wearing away of rock or soil","Cloud formation","Tree growth","Planet movement"],0,"Erosion wears away and transports material."],
-["Urban Issues","What is urbanisation?",["Increasing proportion of people living in towns and cities","Falling population everywhere","Growth of forests","River movement"],0,"Urbanisation is the increasing share of people living in urban areas."],
-["Resources","Which is a renewable resource?",["Coal","Oil","Wind","Natural gas"],2,"Wind is naturally replenished."],
-["Fieldwork","What is primary data?",["First-hand data collected by a researcher","Old textbook information","A fictional example","A prediction"],0,"Primary data is collected directly."]
-]},
-History:{
-icon:"🏛️",topics:["Medicine","Conflict","Britain","Elizabethan England","Germany"],
-questions:[
-["Medicine","Who developed the theory of evolution by natural selection?",["Isaac Newton","Charles Darwin","Louis Pasteur","Alexander Fleming"],1,"Charles Darwin developed the theory of evolution by natural selection."],
-["Medicine","Who discovered penicillin?",["Alexander Fleming","Marie Curie","Florence Nightingale","Edward Jenner"],0,"Alexander Fleming discovered penicillin."],
-["Conflict","What is an armistice?",["An agreement to stop fighting","A declaration of war","A uniform","A tax"],0,"An armistice is an agreement to stop fighting."],
-["Britain","What was the Industrial Revolution?",["A period of major industrial and technological change","A medieval battle","A royal family change","A farming holiday"],0,"It involved major changes in manufacturing and society."]
-]},
-"Computer Science":{
-icon:"💻",topics:["Programming","Algorithms","Networks","Data","Cyber Security"],
-questions:[
-["Programming","What is a variable used for?",["Storing data","Deleting a computer","Connecting a monitor","Printing paper"],0,"A variable stores a value."],
-["Programming","What is a loop?",["Code that repeats","A keyboard","A virus","A storage device"],0,"A loop repeats instructions."],
-["Algorithms","What is an algorithm?",["A set of ordered instructions","A screen","A cable","A file extension"],0,"An algorithm is a sequence of steps to solve a problem."],
-["Networks","What does LAN stand for?",["Local Area Network","Large Access Number","Linked Application Node","Long Area Name"],0,"A LAN connects devices in a limited area."],
-["Data","How many bits are in a byte?",["2","4","8","16"],2,"One byte contains eight bits."],
-["Cyber Security","What is phishing?",["A fraudulent attempt to obtain sensitive information","Cooling a computer","A programming language","A printer"],0,"Phishing attempts to trick people into revealing information."]
-]},
-French:{
-icon:"🇫🇷",topics:["Vocabulary","Present Tense","Past Tense","Future Tense"],
-questions:[
-["Vocabulary","What does bonjour mean?",["Goodbye","Hello","Please","Thank you"],1,"Bonjour means hello or good morning."],
-["Vocabulary","What does la famille mean?",["The family","The school","The house","The town"],0,"La famille means the family."],
-["Present Tense","What does je suis mean?",["I have","I am","I go","I do"],1,"Je suis means I am."],
-["Past Tense","What does j'ai mangé mean?",["I will eat","I am eating","I ate","I eat"],2,"J'ai mangé means I ate or I have eaten."],
-["Future Tense","What does je vais aller mean?",["I went","I am going to go","I have gone","I never go"],1,"Je vais aller means I am going to go."]
-]},
-Spanish:{
-icon:"🇪🇸",topics:["Vocabulary","Present Tense","Past Tense","Future Tense"],
-questions:[
-["Vocabulary","What does hola mean?",["Goodbye","Hello","Please","Sorry"],1,"Hola means hello."],
-["Vocabulary","What does la casa mean?",["The car","The house","The school","The street"],1,"La casa means the house."],
-["Present Tense","What does tengo mean?",["I have","I am","I go","I eat"],0,"Tengo means I have."],
-["Past Tense","What does comí mean?",["I will eat","I ate","I am eating","I have"],1,"Comí means I ate."],
-["Future Tense","What does iré mean?",["I went","I go","I will go","I have gone"],2,"Iré means I will go."]
-]},
-Business:{
-icon:"📈",topics:["Marketing","Finance","Operations","Human Resources"],
-questions:[
-["Marketing","What is market research?",["Collecting information about customers and markets","Making a product heavier","Hiring managers","Calculating tax only"],0,"It helps a business understand customers and competitors."],
-["Finance","What is revenue?",["Money received from sales","Money spent on wages","Number of workers","Price of machinery"],0,"Revenue is income earned from sales."],
-["Operations","What is quality control?",["Checking products meet standards","Advertising","Hiring workers","Borrowing money"],0,"Quality control checks products for faults."],
-["Human Resources","What is recruitment?",["Finding and selecting employees","Selling products","Reducing prices","Designing a logo"],0,"Recruitment is the process of finding and hiring workers."]
-]},
-"Religious Studies":{
-icon:"🕊️",topics:["Beliefs","Practices","Ethics","Religion and Life"],
-questions:[
-["Beliefs","What is monotheism?",["Belief in one God","Belief in many gods","Belief in no gods","Belief in nature only"],0,"Monotheism is belief in one God."],
-["Ethics","What is a moral issue?",["A question about right and wrong","A maths problem","A forecast","A map"],0,"Moral issues concern values and right and wrong."],
-["Practices","What is a religious ritual?",["Actions performed for religious reasons","A computer","An experiment","A business plan"],0,"Rituals are repeated actions with religious meaning."]
-]},
-"Physical Education":{
-icon:"🏅",topics:["Fitness","Training","Anatomy","Sport Psychology"],
-questions:[
-["Fitness","Which component helps you keep exercising over time?",["Flexibility","Cardiovascular endurance","Reaction time","Balance"],1,"Cardiovascular endurance helps sustain activity."],
-["Anatomy","Which muscle extends the elbow?",["Biceps","Triceps","Deltoid","Quadriceps"],1,"The triceps extend the elbow joint."],
-["Training","What does a warm-up help prepare?",["The body for exercise","Only the brain for sleep","A venue","A scoring system"],0,"A warm-up prepares the body for activity."],
-["Sport Psychology","What is motivation?",["The drive to achieve a goal","An injury","A scoring rule","A muscle group"],0,"Motivation is the drive that encourages action."]
-]}
+  "English": [
+    {q:"What is a metaphor?",a:["A direct comparison","A repeated sound","An exaggeration","A question"],c:0},
+    {q:"Which word is an adjective?",a:["Quickly","Beautiful","Running","Happily"],c:1},
+    {q:"What is alliteration?",a:["Rhyming words","Repeated starting sounds","A comparison","A question"],c:1},
+    {q:"What is a simile?",a:["A comparison using like or as","A command","A fact","A type of rhyme"],c:0},
+    {q:"What is a rhetorical question?",a:["A question needing a number","A question asked for effect","A spelling mistake","A statement"],c:1}
+  ],
+
+  "Biology": [
+    {q:"Which organelle releases energy through aerobic respiration?",a:["Nucleus","Mitochondria","Ribosome","Vacuole"],c:1},
+    {q:"What controls what enters and leaves a cell?",a:["Cell membrane","Cell wall","Cytoplasm","Nucleus"],c:0},
+    {q:"Where is genetic information stored?",a:["Ribosome","Cytoplasm","Nucleus","Cell wall"],c:2},
+    {q:"What is the function of chloroplasts?",a:["Photosynthesis","Respiration","Digestion","Movement"],c:0},
+    {q:"What is the basic unit of life?",a:["Organ","Tissue","Cell","Organ system"],c:2}
+  ],
+
+  "Chemistry": [
+    {q:"What is the chemical symbol for oxygen?",a:["Ox","O","Og","Oy"],c:1},
+    {q:"What is the pH of a neutral solution?",a:["1","5","7","14"],c:2},
+    {q:"What is the centre of an atom called?",a:["Electron","Shell","Nucleus","Ion"],c:2},
+    {q:"What charge does an electron have?",a:["Positive","Negative","Neutral","Variable"],c:1},
+    {q:"What is the formula for water?",a:["CO₂","H₂O","O₂","NaCl"],c:1}
+  ],
+
+  "Physics": [
+    {q:"What is the unit of force?",a:["Joule","Newton","Watt","Volt"],c:1},
+    {q:"What is the speed equation?",a:["Distance × time","Distance ÷ time","Time ÷ distance","Mass × speed"],c:1},
+    {q:"What type of energy is stored in a stretched spring?",a:["Thermal","Elastic potential","Chemical","Nuclear"],c:1},
+    {q:"What is the unit of electrical current?",a:["Volt","Ohm","Ampere","Watt"],c:2},
+    {q:"What is the approximate speed of light in a vacuum?",a:["300 m/s","3,000 m/s","300 million m/s","3 million m/s"],c:2}
+  ],
+
+  "Geography": [
+    {q:"What is the process of wearing away rock called?",a:["Deposition","Erosion","Condensation","Evaporation"],c:1},
+    {q:"Which layer of Earth is liquid?",a:["Inner core","Outer core","Crust","Upper mantle"],c:1},
+    {q:"What is urbanisation?",a:["Growth of towns and cities","Movement to farms","Deforestation","Global warming"],c:0},
+    {q:"What causes tectonic plates to move?",a:["Ocean tides","Convection currents","Wind","Rainfall"],c:1},
+    {q:"What is a meander?",a:["A river bend","A mountain","A desert","A glacier"],c:0}
+  ],
+
+  "History": [
+    {q:"In which year did World War Two end?",a:["1918","1939","1945","1950"],c:2},
+    {q:"Who was the first Tudor king?",a:["Henry VIII","Henry VII","Richard III","Edward VI"],c:1},
+    {q:"What was the Black Death?",a:["A war","A volcanic eruption","A plague","A famine"],c:2},
+    {q:"Which civilisation built the Colosseum?",a:["Ancient Greeks","Romans","Egyptians","Vikings"],c:1},
+    {q:"What was the Battle of Hastings fought in?",a:["1066","1215","1415","1666"],c:0}
+  ],
+
+  "French": [
+    {q:"What does 'bonjour' mean?",a:["Goodbye","Hello","Please","Thank you"],c:1},
+    {q:"What does 'je suis' mean?",a:["I have","I am","I go","I want"],c:1},
+    {q:"How do you say 'I play football'?",a:["Je joue au football","Je mange","Je vais","Je suis"],c:0},
+    {q:"What does 'la maison' mean?",a:["School","House","Garden","Car"],c:1},
+    {q:"What does 'merci' mean?",a:["Sorry","Please","Thank you","Good night"],c:2}
+  ],
+
+  "Computer Science": [
+    {q:"What does CPU stand for?",a:["Central Processing Unit","Computer Power Utility","Central Program User","Control Processing User"],c:0},
+    {q:"What is binary made up of?",a:["1 and 2","0 and 1","2 and 3","Letters"],c:1},
+    {q:"What is an algorithm?",a:["A computer virus","A set of instructions","A keyboard","A website"],c:1},
+    {q:"Which language is commonly used for web page structure?",a:["HTML","Python","SQL","Scratch"],c:0},
+    {q:"What does RAM provide?",a:["Permanent storage","Temporary working memory","Internet access","Power"],c:1}
+  ],
+
+  "Photography": [
+    {q:"What does ISO control?",a:["Camera sensitivity to light","Image size only","Shutter sound","Lens zoom"],c:0},
+    {q:"What does aperture control?",a:["The amount of light entering the lens","The camera battery","The image format","The tripod height"],c:0},
+    {q:"What is composition?",a:["How elements are arranged in an image","The camera brand","The file size","The shutter noise"],c:0},
+    {q:"What does shutter speed control?",a:["How long the sensor is exposed to light","Lens colour","Image resolution","Camera weight"],c:0},
+    {q:"What is a close-up photograph?",a:["A distant landscape","A photograph showing a subject in detail","A wide city view","A group photograph"],c:1}
+  ]
 };
 
-const names=Object.keys(data);
-let selected="Maths",quiz=[],index=0,score=0,answered=false;
+const subjects = document.getElementById("subjects");
+const quiz = document.getElementById("quiz");
+const questionText = document.getElementById("question");
+const answers = document.getElementById("answers");
+const feedback = document.getElementById("feedback");
+const progress = document.getElementById("progress");
+const nextButton = document.getElementById("next");
 
-const el=id=>document.getElementById(id);
+let currentSubject = "";
+let currentQuestion = 0;
+let score = 0;
+let xp = 0;
+let answered = false;
 
-function renderSubjects(){
- const container=el("subjects");
- container.innerHTML="";
- names.forEach(name=>{
-  const btn=document.createElement("button");
-  btn.type="button";
-  btn.className="subject"+(selected===name?" selected":"");
-  btn.textContent=data[name].icon+" "+name;
-  btn.addEventListener("click",()=>{
-   selected=name;
-   renderSubjects();
-   renderTopics();
+function showSubjects() {
+  subjects.innerHTML = "";
+
+  Object.keys(questionBanks).forEach(subject => {
+    const button = document.createElement("button");
+    button.className = "subject";
+    button.textContent = subject;
+    button.type = "button";
+
+    button.addEventListener("click", () => {
+      startQuiz(subject);
+    });
+
+    subjects.appendChild(button);
   });
-  container.appendChild(btn);
- });
 }
 
-function renderTopics(){
- const topic=el("topic");
- topic.innerHTML="";
- ["All topics",...data[selected].topics].forEach(t=>{
-  const option=document.createElement("option");
-  option.value=t==="All topics"?"All":t;
-  option.textContent=t;
-  topic.appendChild(option);
- });
+function startQuiz(subject) {
+  currentSubject = subject;
+  currentQuestion = 0;
+  score = 0;
+
+  quiz.style.display = "block";
+  document.getElementById("subjectTitle").textContent = "📖 " + subject;
+  quiz.scrollIntoView({behavior:"smooth"});
+
+  showQuestion();
 }
 
-function mathsQuestion(){
- const a=Math.floor(Math.random()*15)+2;
- const b=Math.floor(Math.random()*15)+2;
- const answer=a*b;
- const values=new Set([answer]);
- while(values.size<4){
-  const other=answer+Math.floor(Math.random()*21)-10;
-  if(other>=0)values.add(other);
- }
- const options=[...values].sort(()=>Math.random()-.5).map(String);
- return {topic:"Number",q:`Calculate ${a} × ${b}.`,options,answer:options.indexOf(String(answer)),explanation:`${a} × ${b} = ${answer}.`};
+function showQuestion() {
+  answered = false;
+  const q = questionBanks[currentSubject][currentQuestion];
+
+  questionText.textContent = q.q;
+  progress.textContent =
+    "Question " + (currentQuestion + 1) +
+    " of " + questionBanks[currentSubject].length;
+
+  feedback.textContent = "";
+  nextButton.style.display = "none";
+  answers.innerHTML = "";
+
+  q.a.forEach((answer,index) => {
+    const button = document.createElement("button");
+    button.className = "answer";
+    button.textContent = String.fromCharCode(65 + index) + ". " + answer;
+    button.type = "button";
+
+    button.addEventListener("click", () => {
+      checkAnswer(index);
+    });
+
+    answers.appendChild(button);
+  });
 }
 
-function start(){
- const topic=el("topic").value;
- if(selected==="Maths"){
-  quiz=Array.from({length:10},mathsQuestion);
- }else{
-  let bank=data[selected].questions;
-  if(topic!=="All")bank=bank.filter(q=>q[0]===topic);
-  if(!bank.length){alert("No questions for that topic yet. Try All topics.");return;}
-  quiz=bank.slice().sort(()=>Math.random()-.5).slice(0,10).map(q=>({
-   topic:q[0],q:q[1],options:q[2],answer:q[3],explanation:q[4]
-  }));
- }
- index=0;score=0;
- el("home").classList.add("hidden");
- el("results").classList.add("hidden");
- el("quiz").classList.remove("hidden");
- el("subjectTitle").textContent=data[selected].icon+" "+selected;
- showQuestion();
+function checkAnswer(selected) {
+  if (answered) return;
+  answered = true;
+
+  const q = questionBanks[currentSubject][currentQuestion];
+  const buttons = answers.querySelectorAll("button");
+
+  buttons.forEach((button,index) => {
+    button.disabled = true;
+
+    if (index === q.c) {
+      button.style.background = "#237b55";
+    } else if (index === selected) {
+      button.style.background = "#a33b50";
+    }
+  });
+
+  if (selected === q.c) {
+    score++;
+    xp += 10;
+    feedback.textContent = "✅ Correct! +10 XP";
+    feedback.style.color = "#70e5a5";
+  } else {
+    feedback.textContent =
+      "❌ Not quite! Correct answer: " + q.a[q.c];
+    feedback.style.color = "#ff9ba9";
+  }
+
+  document.getElementById("totalScore").textContent =
+    "⭐ Total XP: " + xp;
+
+  nextButton.style.display = "inline-block";
+  nextButton.textContent =
+    currentQuestion === questionBanks[currentSubject].length - 1
+    ? "See results 🏆"
+    : "Next question ➜";
 }
 
-function showQuestion(){
- answered=false;
- const q=quiz[index];
- el("number").textContent=`Question ${index+1} of ${quiz.length} · ${q.topic}`;
- el("question").textContent=q.q;
- el("score").textContent="⭐ "+score;
- el("bar").style.width=(index/quiz.length*100)+"%";
- el("feedback").className="feedback hidden";
- el("next").classList.add("hidden");
- el("answers").innerHTML="";
- q.options.forEach((option,i)=>{
-  const btn=document.createElement("button");
-  btn.type="button";
-  btn.className="answer";
-  btn.textContent=String.fromCharCode(65+i)+". "+option;
-  btn.addEventListener("click",()=>choose(i));
-  el("answers").appendChild(btn);
- });
-}
+nextButton.addEventListener("click", () => {
+  currentQuestion++;
 
-function choose(choice){
- if(answered)return;
- answered=true;
- const q=quiz[index];
- const correct=choice===q.answer;
- [...el("answers").children].forEach((btn,i)=>{
-  btn.disabled=true;
-  if(i===q.answer)btn.classList.add("correct");
-  else if(i===choice)btn.classList.add("wrong");
- });
- if(correct)score++;
- el("score").textContent="⭐ "+score;
- el("feedback").className="feedback "+(correct?"good":"bad");
- el("feedback").textContent=(correct?"Correct! 🎉 ":"Not quite! 💡 ")+q.explanation;
- el("next").textContent=index===quiz.length-1?"See results →":"Next question →";
- el("next").classList.remove("hidden");
-}
+  if (currentQuestion < questionBanks[currentSubject].length) {
+    showQuestion();
+  } else {
+    questionText.textContent =
+      "🏆 Quiz complete! You scored " + score +
+      " out of " + questionBanks[currentSubject].length + "!";
 
-function next(){
- index++;
- if(index<quiz.length)showQuestion();
- else results();
-}
+    answers.innerHTML = "";
+    feedback.textContent = "Keep practising to improve your score!";
+    nextButton.style.display = "none";
+  }
+});
 
-function results(){
- el("quiz").classList.add("hidden");
- el("results").classList.remove("hidden");
- el("final").textContent=score+"/"+quiz.length;
- el("message").textContent=score===quiz.length?"Perfect score! 🏆":score>=7?"Amazing work! 🌟":score>=4?"Good effort! 💪":"Keep practising! 🚀";
- el("details").textContent=`You answered ${score} out of ${quiz.length} correctly.`;
-}
+document.getElementById("restart").addEventListener("click", () => {
+  if (currentSubject) startQuiz(currentSubject);
+});
 
-function home(){
- el("quiz").classList.add("hidden");
- el("results").classList.add("hidden");
- el("home").classList.remove("hidden");
-}
-
-el("start").addEventListener("click",start);
-el("next").addEventListener("click",next);
-el("back").addEventListener("click",home);
-el("choose").addEventListener("click",home);
-el("again").addEventListener("click",start);
-
-renderSubjects();
-renderTopics();
+showSubjects();
 </script>
+
 </body>
 </html>
-
